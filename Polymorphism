@@ -1,0 +1,36 @@
+from accounts import (
+    DepositRequest,
+    FixedSavingsAccount,
+    RegularSavingsAccount,
+    TransactionRequest,
+    WithdrawalRequest,
+)
+
+
+class DemonstrationBonusRequest(TransactionRequest):
+    def apply(self, account):
+        return account.deposit(self.amount)
+
+
+def process_requests(account, requests):
+    for request in requests:
+        balance = request.apply(account)
+        print(f"{type(request).__name__} -> balance={balance:.2f}")
+
+
+def main():
+    regular = RegularSavingsAccount("REGULAR-001", 100)
+    fixed = FixedSavingsAccount("FIXED-001", 100)
+    requests = (
+        DepositRequest(10),
+        WithdrawalRequest(5),
+        DemonstrationBonusRequest(2),
+    )
+
+    process_requests(regular, requests)
+    print(f"{regular.account_number}: can_withdraw={regular.can_withdraw()}")
+    print(f"{fixed.account_number}: can_withdraw={fixed.can_withdraw()}")
+
+
+if __name__ == "__main__":
+    main()
